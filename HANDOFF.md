@@ -18,8 +18,11 @@ not draft, do not ask follow-up questions.
   Play: Closed testing, vc26 last update Sep 1, 0 policy tasks; **trader-status declaration due
   2027-02-01** (else apps removed). Apple: login wall, not checked. Supabase: keep-alive green daily,
   no pause notice since 09-07. Soak task `SpotSet soak gate` is DISABLED (mirror stale since Sep).
-  Backup: `_archive/PTApp/backups/2026-12-10/` (live data.json byte-verified, full data-repo history
-  mirror, code bundle).
+  Backup: `_archive/PTApp/backups/2026-12-10/` (26 MB) — live data.json (post-fix, Elie synced 18:36
+  and Anna's +1 survived), full data-repo history mirror, code bundle (all branches incl. gh-pages),
+  Supabase dump (3 tables + auth users, via service key; mirror is STALE since Sep), keystore +
+  creds, memory. Repeat with `scratchpad`-style script: Supabase dump = REST /rest/v1 per table.
+  🔧 `gh.exe` gets TLS handshake timeouts on this PC while curl works — use curl + `gh auth token`.
 
 - 🔴 **RESTART SEQUENCE (2026-09-08, terminal restart):** on `continue` — (1) read this §0 out;
   (2) run the standing-loop CHECK once on a cheap agent and ARM the cron from `STANDING-LOOPS.md`
