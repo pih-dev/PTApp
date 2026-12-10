@@ -4,7 +4,32 @@ Version history with context, decisions, and the reasoning behind each change.
 
 ---
 
-## unreleased
+## v2.46.3 — the +CC box is per client; Lebanese trunk 0 dropped (2026-12-10)
+
+**Reported by Elie via Pierre (screenshot, 2026-12-10 18:07):** every booking opened
+WhatsApp's invite-by-SMS sheet addressed to "+1 03193619".
+
+**Cause.** The `+961` input in the client form (`Clients.jsx`) called
+`setDefaultCountryCode` on every keystroke — a GLOBAL localStorage default read by
+`formatPhone` for every client stored without a `+`. Elie added Anna (Canadian,
+`(514) 813-2211`) and typed `1`; all 27 Lebanese clients (stored as `03…`, `70…`)
+then resolved to `wa.me/103…`, which WhatsApp treats as unregistered ⇒ invite SMS.
+
+**Fix.**
+- `getDefaultCountryCode()` returns the constant `961`; the old `ptapp-country-code`
+  key is no longer read, so the iPhone's stale `1` is inert on the next load.
+- The box is form state only; on save `phoneWithCountryCode()` writes a non-default
+  code into THAT client's phone as `+CC …` (trunk 0 dropped; numbers already carrying
+  `+`/`00` untouched; invisible bidi marks from iOS Contacts stripped).
+- `formatPhone()` drops the Lebanese trunk 0 (`03193619` → `9613193619`; previously
+  `96103193619`), also after an explicit `+961 0…`.
+- **Data:** Anna's phone set to `+1 514 813 2211` directly in `data.json` (sha-guarded
+  PUT, fresh `_modified` so the per-record merge adopts it on every device). Snapshot
+  `_archive/PTApp/data-snapshots/2026-12-10-pre-anna-phone-fix.json`.
+- New gate `scripts/sanity/sanity-phone.mjs [data.json]` — unit cases + every live
+  client resolves to `961` + 7–8 digits or carries its own `+`.
+
+### Also in this build (was "unreleased" since v2.46.2)
 
 ### Normal continuity is judged and stays OFF for authored figures (figures OPEN item 8)
 

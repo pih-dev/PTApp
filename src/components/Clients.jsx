@@ -1,7 +1,7 @@
 import React, { useState, useRef } from 'react';
 import Modal from './Modal';
 import { WhatsAppIcon, EditIcon, TrashIcon, PhoneIcon, ChevronIcon, BarMark } from './Icons';
-import { genId, phoneMatchesQuery, getDefaultCountryCode, setDefaultCountryCode, getSessionType, getFocusTags, getMonthlySessionCount, formatDate, capitalizeName, localMonthStr, getStatus, haptic, parseSessionCountOverride, formatOverrideDraft, applyOverride, getRenewalDueMap, getCurrentPackage, getEffectivePeriod, getPeriodSessionCount, getEffectiveClientCount, today, friendly, openWhatsApp } from '../utils';
+import { genId, phoneMatchesQuery, getDefaultCountryCode, phoneWithCountryCode, getSessionType, getFocusTags, getMonthlySessionCount, formatDate, capitalizeName, localMonthStr, getStatus, haptic, parseSessionCountOverride, formatOverrideDraft, applyOverride, getRenewalDueMap, getCurrentPackage, getEffectivePeriod, getPeriodSessionCount, getEffectiveClientCount, today, friendly, openWhatsApp } from '../utils';
 import OverrideHelpPopup from './OverrideHelpPopup';
 import RenewalModal from './RenewalModal';
 import SessionCountPair from './SessionCountPair';
@@ -38,6 +38,7 @@ export default function Clients({ state, dispatch, lang }) {
       sessionOverride: '',
     });
     setEditingClient(null);
+    setCountryCode(getDefaultCountryCode());
     setShowForm(true);
   };
 
@@ -56,6 +57,7 @@ export default function Clients({ state, dispatch, lang }) {
       sessionOverride: overrideStr,
     });
     setEditingClient(c);
+    setCountryCode(getDefaultCountryCode());
     setShowForm(true);
   };
 
@@ -91,6 +93,9 @@ export default function Clients({ state, dispatch, lang }) {
 
     // Compose client — strip form-only fields
     const { sessionOverride, periodStart, periodUnit, periodValue, contractSize: _cs, ...restForm } = form;
+    // v2.46.3: the +CC box is per client — a non-default code is written into this
+    // client's number ("+1 514 …"); it never changes anyone else's (see utils.js).
+    restForm.phone = phoneWithCountryCode(form.phone, countryCode);
     if (editingClient) {
       // v2.10.4 (review P7): profile fields and the package travel in separate actions.
       // EDIT_CLIENT carries the form's profile fields (snapshot packages ride along
@@ -377,9 +382,7 @@ export default function Clients({ state, dispatch, lang }) {
               <input className="input" style={{ width: 72, flexShrink: 0, textAlign: 'center' }}
                 value={`+${countryCode}`}
                 onChange={e => {
-                  const val = e.target.value.replace(/[^0-9]/g, '');
-                  setCountryCode(val);
-                  setDefaultCountryCode(val);
+                  setCountryCode(e.target.value.replace(/[^0-9]/g, ''));
                 }}
               />
               <input className="input" style={{ flex: 1 }} placeholder={t(lang, 'phonePlaceholder')} value={form.phone}

@@ -60,22 +60,48 @@ export const initElasticScroll = (el) => {
 };
 
 // ─── Default country code ───
-const DEFAULT_COUNTRY_CODE_KEY = 'ptapp-country-code';
-export const getDefaultCountryCode = () => localStorage.getItem(DEFAULT_COUNTRY_CODE_KEY) || '961';
-export const setDefaultCountryCode = (code) => localStorage.setItem(DEFAULT_COUNTRY_CODE_KEY, code.replace(/[^0-9]/g, ''));
+// 🔴 v2.46.3 (2026-12-10): the "+961" box in the client form USED to write a GLOBAL
+//    default (localStorage 'ptapp-country-code') on every keystroke. Elie typed +1 for
+//    one Canadian client (Anna) and every Lebanese client's WhatsApp went to +1 — the
+//    iPhone then showed WhatsApp's "Let's chat on WhatsApp" invite SMS for each booking.
+//    The box is now PER CLIENT: a non-default code is written into that one client's
+//    phone as "+CC …" on save (phoneWithCountryCode). The old key is no longer read, so
+//    a phone that still holds "1" from that day heals on the next app load.
+export const DEFAULT_COUNTRY_CODE = '961';
+export const getDefaultCountryCode = () => DEFAULT_COUNTRY_CODE;
+
+// Bidi marks and other invisible characters arrive with numbers pasted from iOS
+// Contacts (Anna's number was "‪(514) 813‑2211‬").
+const INVISIBLE_RE = /[​-‏‪-‮⁦-⁩﻿]/g;
+const cleanPhone = (phone) => String(phone || '').replace(INVISIBLE_RE, '').trim();
+const isInternational = (phone) => /^(\+|00)/.test(cleanPhone(phone).replace(/[\s()-]/g, ''));
 
 // ─── Phone formatting ───
-// Normalize phone for wa.me links: full international number, digits only
+// Normalize phone for wa.me links: full international number, digits only.
+// "03 193 619" → 9613193619 (the Lebanese trunk 0 is dropped: 96103… is not a number).
 export const formatPhone = (phone) => {
-  let digits = phone.replace(/[^0-9+]/g, '');
-  // Remove leading +
-  if (digits.startsWith('+')) digits = digits.slice(1);
-  // Remove leading 00 (international dialing prefix)
-  else if (digits.startsWith('00')) digits = digits.slice(2);
-  // If number doesn't start with country code, prepend default
+  const raw = cleanPhone(phone).replace(/[^0-9+]/g, '');
   const cc = getDefaultCountryCode();
-  if (!digits.startsWith(cc)) digits = cc + digits;
+  let digits;
+  if (raw.startsWith('+')) digits = raw.replace(/\+/g, '');
+  else if (raw.startsWith('00')) digits = raw.slice(2);
+  // Local number already carrying the country code ("96170123456"): keep it.
+  else if (raw.startsWith(cc) && raw.length >= cc.length + 7) digits = raw;
+  // Local number: drop the trunk 0, add the default code.
+  else digits = cc + raw.replace(/^0+/, '');
+  // "+961 03 …" — a trunk 0 written after the code — is dropped too.
+  if (digits.startsWith(cc + '0')) digits = cc + digits.slice(cc.length).replace(/^0+/, '');
   return digits;
+};
+
+// What the client form stores. The default code adds nothing (the number stays as
+// typed, as every existing client is); any other code is written into THIS client's
+// number, so it can never leak to the others.
+export const phoneWithCountryCode = (phone, cc) => {
+  const p = cleanPhone(phone);
+  const code = String(cc || '').replace(/\D/g, '');
+  if (!p || !code || code === getDefaultCountryCode() || isInternational(p)) return p;
+  return `+${code} ${p.replace(/^0+/, '')}`;
 };
 
 // Strip to digits only (no +, no leading zeros from country code prefix "00")

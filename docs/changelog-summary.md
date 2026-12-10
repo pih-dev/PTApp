@@ -4,6 +4,17 @@ A plain English summary of each version for anyone who wants the big picture wit
 
 ---
 
+## v2.46.3 - WhatsApp goes to the right country again (December 10, 2026)
+
+Elie's bookings started opening WhatsApp's "Let's chat on WhatsApp" invite
+SMS instead of the client's chat. The country-code box next to the phone in
+the client form looked like it belonged to that one client, but it quietly
+changed the code for EVERY client: typing +1 for Anna (a Canadian number)
+sent every Lebanese client's message to +1. The box now applies only to the
+client being edited, Lebanese numbers typed with the leading 0 ("03 193 619")
+are dialled correctly, and Anna's saved number was corrected to +1 514 813 2211.
+Nothing for Elie to redo.
+
 ## v2.46.2 - a muscle has a face, and the tilted camera keeps the figure in view (September 8, 2026)
 
 Round two on the turning figures. A back muscle used to keep painting the
