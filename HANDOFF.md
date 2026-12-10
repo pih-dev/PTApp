@@ -9,6 +9,17 @@ not draft, do not ask follow-up questions.
 
 ## 0. Status — read this out
 
+- 🆕 **2026-12-10 check (Pierre back after 3 months):** WhatsApp "Let's chat on WhatsApp" SMS on
+  the iPhone = the +CC box in the client form (`Clients.jsx` ~line 376) silently sets the GLOBAL
+  default country code; Elie typed +1 for Anna (Canadian, added 12-10) ⇒ every 03-number became
+  `wa.me/103…` ⇒ "not on WhatsApp" ⇒ invite SMS. Fix on the phone: set the box back to +961, store
+  Anna as `+1 514…`. Code fix (per-client CC, strip Lebanese trunk 0) NOT done yet — awaiting Pierre.
+  Play: Closed testing, vc26 last update Sep 1, 0 policy tasks; **trader-status declaration due
+  2027-02-01** (else apps removed). Apple: login wall, not checked. Supabase: keep-alive green daily,
+  no pause notice since 09-07. Soak task `SpotSet soak gate` is DISABLED (mirror stale since Sep).
+  Backup: `_archive/PTApp/backups/2026-12-10/` (live data.json byte-verified, full data-repo history
+  mirror, code bundle).
+
 - 🔴 **RESTART SEQUENCE (2026-09-08, terminal restart):** on `continue` — (1) read this §0 out;
   (2) run the standing-loop CHECK once on a cheap agent and ARM the cron from `STANDING-LOOPS.md`
   (it died with the terminal; nothing on disk keeps it running); (3) resume from
