@@ -13,7 +13,8 @@ not draft, do not ask follow-up questions.
   the iPhone = the +CC box in the client form (`Clients.jsx` ~line 376) silently sets the GLOBAL
   default country code; Elie typed +1 for Anna (Canadian, added 12-10) ⇒ every 03-number became
   `wa.me/103…` ⇒ "not on WhatsApp" ⇒ invite SMS. Fix on the phone: set the box back to +961, store
-  Anna as `+1 514…`. Code fix (per-client CC, strip Lebanese trunk 0) NOT done yet — awaiting Pierre.
+  Anna as `+1 514…`. **FIXED same day in v2.46.3** (live, Pages `built` 96ad944): box is per client,
+  trunk 0 dropped, Anna's record corrected in data.json; gate `scripts/sanity/sanity-phone.mjs`.
   Play: Closed testing, vc26 last update Sep 1, 0 policy tasks; **trader-status declaration due
   2027-02-01** (else apps removed). Apple: login wall, not checked. Supabase: keep-alive green daily,
   no pause notice since 09-07. Soak task `SpotSet soak gate` is DISABLED (mirror stale since Sep).
@@ -60,7 +61,7 @@ not draft, do not ask follow-up questions.
   - **`figures` → `HANDOFF-figures.md`** — 🔴 two-session git rules in CLAUDE.md KNOWN ISSUES
     if both run again.
   - **Supabase soak → `HANDOFF-multi-user-build.md`** — daily job `node scripts/soak-day.mjs`.
-- **Current version v2.46.2** — shipped 2026-09-08 (master + gh-pages `built`, live PWA reads v2.46.2;
+- **Current version v2.46.3** (2026-12-10, WhatsApp CC fix, PWA only — no APK). Before: **v2.46.2** — shipped 2026-09-08 (master + gh-pages `built`, live PWA reads v2.46.2;
   APK `_archive/PTApp/releases/2026-09-08-spotset-v2.46.2.apk`, versionCode 27, NOT uploaded to Play).
   Session 2026-09-08 closed with the standing loop armed (cron 2fbda425). Was: **v2.46** — shipped 2026-08-25 (master + gh-pages, Pages verified `built`);
   the review-fixes release, detail in `docs/instructions-v2.46.md`. Last Play upload was vc25
