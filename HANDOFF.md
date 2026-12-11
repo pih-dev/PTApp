@@ -1,7 +1,8 @@
 # PTApp / SpotSet — HANDOFF
 
-**Last updated:** 2026-11-01 ~06:05, Beirut — terminal restart #2 (no work since 2026-09-08; only
-keep-alive heartbeat commits landed). The 2026-09-08 restart sequence below still applies.
+**Last updated:** 2026-12-11 ~00:xx, Beirut — /wrap after the 2026-12-10 session (WhatsApp fix
+v2.46.3, general check, full backup). Terminal restart: the 2026-09-08 restart sequence below
+still applies.
 **To resume:** Pierre types `continue`. **Read §0 back to him and stop.** Do not investigate, do
 not draft, do not ask follow-up questions.
 
@@ -9,20 +10,24 @@ not draft, do not ask follow-up questions.
 
 ## 0. Status — read this out
 
-- 🆕 **2026-12-10 check (Pierre back after 3 months):** WhatsApp "Let's chat on WhatsApp" SMS on
-  the iPhone = the +CC box in the client form (`Clients.jsx` ~line 376) silently sets the GLOBAL
-  default country code; Elie typed +1 for Anna (Canadian, added 12-10) ⇒ every 03-number became
-  `wa.me/103…` ⇒ "not on WhatsApp" ⇒ invite SMS. Fix on the phone: set the box back to +961, store
-  Anna as `+1 514…`. **FIXED same day in v2.46.3** (live, Pages `built` 96ad944): box is per client,
-  trunk 0 dropped, Anna's record corrected in data.json; gate `scripts/sanity/sanity-phone.mjs`.
-  Play: Closed testing, vc26 last update Sep 1, 0 policy tasks; **trader-status declaration due
-  2027-02-01** (else apps removed). Apple: login wall, not checked. Supabase: keep-alive green daily,
-  no pause notice since 09-07. Soak task `SpotSet soak gate` is DISABLED (mirror stale since Sep).
-  Backup: `_archive/PTApp/backups/2026-12-10/` (26 MB) — live data.json (post-fix, Elie synced 18:36
-  and Anna's +1 survived), full data-repo history mirror, code bundle (all branches incl. gh-pages),
-  Supabase dump (3 tables + auth users, via service key; mirror is STALE since Sep), keystore +
-  creds, memory. Repeat with `scratchpad`-style script: Supabase dump = REST /rest/v1 per table.
-  🔧 `gh.exe` gets TLS handshake timeouts on this PC while curl works — use curl + `gh auth token`.
+- 🆕 **2026-12-10 session (Pierre back after 3 months), settled:**
+  - **v2.46.3 shipped** (PWA only, no APK/Play) — the client-form +CC box is PER CLIENT now (it used
+    to set a global default; Elie's +1 for Anna sent every Lebanese WhatsApp to +1 ⇒ invite SMS).
+    Anna's record fixed in data.json. Elie was told to close/reopen the app. Detail:
+    `docs/instructions-v2.46.3.md`; gate `scripts/sanity/sanity-phone.mjs [data.json]`.
+  - **Full local backup** at `_archive/PTApp/backups/2026-12-10/` (data, data-repo history, code
+    bundle, Supabase dump, keystore + creds, memory). Offered an off-PC copy of the keystore —
+    Pierre has not answered.
+  - **Codex figure brief: NOT pasted** — Pierre, 12-10: "I'll probably do it later." The SVG rig
+    stays as is meanwhile.
+  - **OPEN, on Pierre:** Play **trader-status declaration due 2027-02-01** (else apps removed;
+    Play Console home → Get started). **Apple** not checked — login wall; needs Pierre signed in
+    to developer.apple.com in Chrome. Soak task `SpotSet soak gate` was found disabled on 12-10 (probe `schtasks` before
+    quoting); GitHub stays authoritative — re-enable the Supabase mirror only if Pierre wants it.
+  - 🔧 `gh.exe` hit TLS handshake timeouts all evening while curl worked — use curl +
+    `gh auth token` if it recurs. Readings from this check: dated block §0-r below; probe before
+    quoting any of them.
+- **Resume question:** trader status declared yet, and can I open Apple (are you signed in)?
 
 - 🔴 **RESTART SEQUENCE (2026-09-08, terminal restart):** on `continue` — (1) read this §0 out;
   (2) run the standing-loop CHECK once on a cheap agent and ARM the cron from `STANDING-LOOPS.md`
@@ -70,6 +75,14 @@ not draft, do not ask follow-up questions.
   the review-fixes release, detail in `docs/instructions-v2.46.md`. Last Play upload was vc25
   (v2.45) — v2.46 is NOT on Play yet. Design round v2.25 findings still parked:
   `docs/design/2026-08-22-fresh-eyes-structure-review.md` (money tracking DEFERRED, his word).
+
+## 0-r. Readings 2026-12-10 ~18:00–18:40 Beirut (stale by now — probe before quoting)
+
+Pages `built` (96ad944, v2.46.3 live). data.json: 28 clients / 1,004 sessions, Elie's iPhone
+synced 18:36 after the Anna fix and kept it. Supabase: keep-alive Action green daily; no pause
+notice since 2026-09-07; dump = tenant_snapshots 217, app_users 1, tenants 1, auth users 3.
+Play: SpotSet closed testing, last update Sep 1 (vc26), 0 policy tasks, 4 monthly devices.
+Repos: pih-dev/PTApp public, ptapp-data private. PT PAT expires 2027-07-06 (memory).
 
 ## 0c. The 2026-08-25 session (review → v2.46 → purge) — state and next steps
 
