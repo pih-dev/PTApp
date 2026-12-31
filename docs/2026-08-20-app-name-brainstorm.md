@@ -16,6 +16,8 @@
 >
 > **Available and RDAP-confirmed 2026-08-20:** `spotset.app`, `.io`, `.co`, `.fit`, `.dev`, plus
 > `getspotset.com`, `spotsetapp.com`, `usespotset.com`. **Buy `spotset.app`.**
+> ❌ **2026-12-31: `spotset.app` is gone** (registered by someone else 2026-12-20, and it hosts a
+> workout app called Spotset). See `HANDOFF-spotset-publishing.md` §0.
 >
 > **Method for any future check:** `curl -o /dev/null -w "%{http_code}" https://rdap.org/domain/<d>`
 > — 404 = available, 200 = registered. Never trust an NS lookup for availability.

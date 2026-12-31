@@ -1,7 +1,7 @@
 # PTApp / SpotSet — HANDOFF
 
-**Last updated:** 2026-12-11 ~00:xx, Beirut — /wrap after the 2026-12-10 session (WhatsApp fix
-v2.46.3, general check, full backup). Terminal restart: the 2026-09-08 restart sequence below
+**Last updated:** 2026-12-31 ~15:10, Beirut — /wrap for a shutdown; adds the 12-28 questions (iPhone
+guest trial, name clash). No code changed since v2.46.3 (2026-12-10). Terminal restart: the 2026-09-08 restart sequence below
 still applies.
 **To resume:** Pierre types `continue`. **Read §0 back to him and stop.** Do not investigate, do
 not draft, do not ask follow-up questions.
@@ -10,6 +10,17 @@ not draft, do not ask follow-up questions.
 
 ## 0. Status — read this out
 
+- 🆕 **2026-12-28 session (questions only, no code, nothing deployed):**
+  - **How someone tries SpotSet on an iPhone today:** the link https://pih-dev.github.io/PTApp/ →
+    Safari → Share → Add to Home Screen → open from the icon → **Continue as guest**. No code.
+    Sample clients only; edits stay on that phone; no path to the live data. Never hand out the PT's
+    token: that is what opens live data. The order matters because iOS is understood to give the
+    home-screen app its own storage, separate from Safari's (general knowledge, not tested here).
+    Checked 12-28: the live page is v2.46.3 and carries the guest button. NOT run on an iPhone.
+    TestFlight stays the later route (`docs/apple-testflight-checklist.md`).
+  - 🔴 **NAME CLASH FOUND:** another product, "Spotset: workout tracker for iPhone and Apple Watch",
+    is live at spotset.app with a public TestFlight beta. Facts and what is open:
+    `HANDOFF-spotset-publishing.md` §0. Pierre was asked if he wants it looked into; not answered.
 - 🆕 **2026-12-10 session (Pierre back after 3 months), settled:**
   - **v2.46.3 shipped** (PWA only, no APK/Play) — the client-form +CC box is PER CLIENT now (it used
     to set a global default; Elie's +1 for Anna sent every Lebanese WhatsApp to +1 ⇒ invite SMS).
@@ -27,7 +38,8 @@ not draft, do not ask follow-up questions.
   - 🔧 `gh.exe` hit TLS handshake timeouts all evening while curl worked — use curl +
     `gh auth token` if it recurs. Readings from this check: dated block §0-r below; probe before
     quoting any of them.
-- **Resume question:** trader status declared yet, and can I open Apple (are you signed in)?
+- **Resume question:** look into the Spotset name clash before the Apple work? Also: trader status
+  declared yet (due 2027-02-01), and are you signed in to Apple?
 
 - 🔴 **RESTART SEQUENCE (2026-09-08, terminal restart):** on `continue` — (1) read this §0 out;
   (2) run the standing-loop CHECK once on a cheap agent and ARM the cron from `STANDING-LOOPS.md`

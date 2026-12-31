@@ -1,6 +1,6 @@
 # SpotSet — Store Publishing HANDOFF
 
-**Last updated:** 2026-09-01 ~09:35, Beirut — Android developer verification added as an open item (recovered from a session whose `/wrap` died on API errors).
+**Last updated:** 2026-12-31 ~15:10, Beirut — name clash added at the top of §0; the rest of this file was not re-checked. Before that: 2026-09-01 ~09:35 — Android developer verification added as an open item (recovered from a session whose `/wrap` died on API errors).
 **To resume:** Pierre types `spotset`, `publish`, `illume` or `continue`. **Read §0 back to him
 and stop.** Do not investigate, do not draft, do not ask follow-up questions beyond the one §0 names.
 
@@ -28,6 +28,19 @@ below advanced in the gap — nothing did. The state in §0 is the state you wil
 
 ## 0. Status — read this out
 
+- 🔴 **NAME CLASH, found 2026-12-28, facts re-read 2026-12-31.** *"Spotset: workout tracker for iPhone
+  and Apple Watch"* is live at https://spotset.app: a workout logger (Lock Screen, Watch, Free and
+  Pro) with a public TestFlight beta (https://testflight.apple.com/join/qRNnYbSe) and an "email me
+  when it's on the App Store" form. RDAP: the domain was registered **2026-12-20**. Owner not
+  identified. An iTunes search for `spotset` (US store, 12-31) returned no app of that name.
+  - **Ours is earlier on Play:** name decided and `com.spotset.app` created 2026-08-20. Whether that
+    gives any right to the name was NOT checked, nor was any trademark register.
+  - **The risk is Apple:** a name must be unique App-Store-wide, and whether they already hold
+    "Spotset" in App Store Connect cannot be seen from outside. The real test is trying to create our
+    app record, which needs the Apple account working (see the enrolment item below).
+  - Pierre's earlier ruling (*"I dont care of someone bought .app"*) was about the DOMAIN. A
+    same-name app in the same category is a new fact, so the question is his again: keep the name and
+    race to reserve it, reserve a variant, or rename. **Nothing decided.**
 - 🚀 **vc26 (v2.46.1) SUBMITTED 2026-09-01 ~12:55** on Pierre's ask ("deploy to google store").
   Closed testing – Alpha, *Changes in review · 26 (2.46.1) · Start full rollout*, quick checks
   running at close; only the routine "no deobfuscation" warning. Release notes: the injury marker
@@ -391,7 +404,7 @@ release builds fine and only fails at Play upload.
 
 **Not gated on Google, still open:**
 
-9. **Register `spotset.app`** — Cloudflare, ~$14.20/yr at cost (§4). The name is unprotected.
+9. ❌ ~~Register `spotset.app`~~ — GONE: registered by someone else 2026-12-20 (§0).
 10. **Second, off-site copy of the upload keystore.** One USB copy is not a backup, and the key is
     unrecoverable.
 11. **Apple / TestFlight** — needed for any iPhone tester and for the App Store at all. $99/yr and
@@ -442,7 +455,10 @@ Guidance on the choice, independent of the exact figures:
 | `.fit` | Cheap and on-theme, but niche TLDs read as second-choice. |
 | `getspotset.com` / `spotsetapp.com` | The way to hold a `.com` at normal price when the bare one is gone. Worth one of them if a `.com` matters to him. |
 
-**What to buy:** `spotset.app`. The bare `.com` is unavailable (held since 2009, parked, transfer
+> ❌ **Superseded 2026-12-31:** `spotset.app` was registered by someone else on 2026-12-20 (§0).
+> The other names below were not re-checked.
+
+**What to buy (2026-08-20 advice):** `spotset.app`. The bare `.com` is unavailable (held since 2009, parked, transfer
 locked); chasing it means approaching a domain investor, which is a separate and probably expensive
 negotiation — not a blocker for launching. RDAP-confirmed AVAILABLE 2026-08-20 and worth considering
 alongside it: `spotset.io`, `spotset.co`, `spotset.fit`, `getspotset.com`, `spotsetapp.com`,
